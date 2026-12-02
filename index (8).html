@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TeamSync</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7ff;--sf:#fff;--tx:#0f172a;--mu:#64748b;--bd:#dbe4f5;--pr:#1d4ed8;--pt:#fff;--pl:#e8efff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--sf:#111a2e;--tx:#e6edf8;--mu:#8da0bf;--bd:#22304d;--pr:#3b82f6;--pl:#16233f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--sf:#111a2e;--tx:#e6edf8;--mu:#8da0bf;--bd:#22304d;--pr:#3b82f6;--pl:#16233f;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+#app{display:grid;grid-template-columns:250px 1fr;height:100%}
+#sb{background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow:auto}
+.brand{padding:14px 16px;font-weight:700;color:var(--pr);font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.sec{padding:10px 16px 4px;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+.it{padding:7px 16px;cursor:pointer;display:block;width:100%;text-align:left;background:none;border:0}
+.it:hover{background:var(--pl)}.it.on{background:var(--pl);color:var(--pr);font-weight:600}
+.me{margin-top:auto;padding:12px 16px;border-top:1px solid var(--bd);font-size:12px;color:var(--mu)}
+#mn{display:flex;flex-direction:column;min-width:0;height:100%}
+.top{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--sf);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.top h2{margin:0;font-size:16px;flex:1;min-width:120px}
+.btn{background:var(--pr);color:var(--pt);border:0;border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn.g{background:var(--pl);color:var(--pr)}
+.tabs button{background:none;border:0;padding:6px 10px;border-bottom:2px solid transparent;cursor:pointer;color:var(--mu)}
+.tabs button.on{color:var(--pr);border-color:var(--pr);font-weight:600}
+#ms{flex:1;overflow:auto;padding:16px}
+.m{margin-bottom:12px;max-width:640px}.m b{font-size:13px}.m small{color:var(--mu);margin-left:6px}
+.m p{margin:2px 0;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;display:inline-block}
+.m.c p{border-left:3px solid var(--pr);background:var(--pl)}
+.mt{color:var(--pr);background:var(--pl);border-radius:4px;padding:0 3px;font-weight:600}
+#cm{position:relative;display:flex;gap:8px;padding:12px 16px;background:var(--sf);border-top:1px solid var(--bd)}
+#cm input{flex:1;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:9px 12px;min-width:0}
+#sg{position:absolute;bottom:58px;left:16px;background:var(--sf);border:1px solid var(--bd);border-radius:8px;display:none;min-width:200px;overflow:hidden}
+#sg div{padding:7px 12px;cursor:pointer}#sg div:hover{background:var(--pl)}
+.tk{display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px;max-width:640px}
+.tk .t{flex:1}.tk .t span{display:block;color:var(--mu);font-size:12px}
+.tk select{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:4px}
+#ov{position:fixed;inset:0;background:rgba(2,8,23,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+#md{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px;width:100%;max-width:380px;max-height:90%;overflow:auto}
+#md h3{margin:0 0 10px;color:var(--pr)}#md label{display:block;margin:8px 0 3px;color:var(--mu);font-size:12px}
+#md input:not([type=checkbox]),#md select{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:8px}
+#md .ck{display:flex;gap:8px;align-items:center;margin:4px 0}.row{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
+#mb{display:none}
+@media(max-width:720px){#app{grid-template-columns:1fr}#sb{position:fixed;inset:0 25% 0 0;z-index:4;transform:translateX(-100%);transition:.2s}#sb.o{transform:none}#mb{display:inline-block}}
+body{background-image:radial-gradient(900px 400px at 100% -10%,color-mix(in srgb,var(--pr) 12%,transparent),transparent)}
+.brand{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;padding:14px;margin:10px;border-radius:12px;gap:10px;justify-content:flex-start}
+.lg{background:#fff;color:#1d4ed8;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800}
+.it{display:flex;align-items:center;gap:10px;margin:1px 8px;width:calc(100% - 16px);padding:7px 10px;border-radius:8px}
+.it.on{background:var(--pr);color:#fff}
+.av{border-radius:50%;color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;margin-left:auto}
+.top{padding:12px 20px}.top h2{font-size:17px}
+.btn{border-radius:10px;font-weight:500;transition:.15s}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.tabs{background:var(--pl);border-radius:10px;padding:3px;display:inline-flex}
+.tabs button{border:0;border-radius:8px;padding:5px 14px}
+.tabs button.on{background:var(--sf);color:var(--pr);box-shadow:0 1px 3px #0002}
+#ms{padding:20px}.day{text-align:center;color:var(--mu);font-size:11px;margin:0 0 16px}
+.m{display:flex;gap:10px;max-width:680px}.m.me{margin-left:auto;flex-direction:row-reverse}
+.mh{display:flex;gap:6px;align-items:baseline;margin-bottom:3px}.m.me .mh{justify-content:flex-end}.m small{margin:0}
+.bb{background:var(--sf);border:1px solid var(--bd);border-radius:4px 14px 14px 14px;padding:9px 13px;display:inline-block;word-break:break-word;box-shadow:0 1px 2px #0001}
+.m.me .bb{background:var(--pr);color:#fff;border-color:transparent;border-radius:14px 4px 14px 14px}
+.m.me .mt{background:#fff3;color:#fff}
+.m.c .bb{background:var(--pl);color:var(--tx);border:0;border-left:3px solid var(--pr);border-radius:10px}
+#cm{padding:14px 20px;background:transparent;border:0}
+#cm input{border-radius:24px;background:var(--sf);padding:12px 18px;box-shadow:0 2px 8px #0001}
+#cm input:focus{outline:2px solid var(--pr);border-color:transparent}
+#cm .btn{border-radius:24px;padding:0 22px}
+#sg{box-shadow:0 8px 24px #0003;left:20px;bottom:66px}
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.col{background:var(--pl);border-radius:12px;padding:10px}
+.col h4{margin:2px 4px 10px;display:flex;justify-content:space-between;color:var(--pr)}
+.col h4 span{background:var(--sf);border-radius:10px;padding:0 8px;font-size:12px}
+.kc{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px;box-shadow:0 1px 3px #0001}
+.kf{display:flex;align-items:center;gap:6px;margin:8px 0;color:var(--mu);font-size:12px}.kf em{margin-left:auto;font-style:normal}
+.kc select{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:6px;padding:4px}
+.em{color:var(--mu);text-align:center;padding:14px;font-size:12px}
+#md{box-shadow:0 20px 50px #0005;animation:pop .18s ease}@keyframes pop{from{transform:scale(.96);opacity:0}}
+@media(max-width:720px){.kb{grid-template-columns:1fr}.top{padding:10px 12px}#ms{padding:14px}#cm{padding:10px 12px}}
+:root{--bg:#eaf3f9;--sf:#fff;--tx:#0a1f4d;--mu:#5b6b8c;--bd:#dbe8f2;--pr:#0a8fd0;--pl:#e3f1fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071326;--sf:#0d1b33;--tx:#e8f1fb;--mu:#8fa6c4;--bd:#1b3050;--pr:#1fa6e6;--pl:#12294a}}
+:root[data-theme="dark"]{--bg:#071326;--sf:#0d1b33;--tx:#e8f1fb;--mu:#8fa6c4;--bd:#1b3050;--pr:#1fa6e6;--pl:#12294a}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background-image:none}
+#app{grid-template-columns:270px 1fr}
+.brand{background:none;color:var(--tx);margin:0;padding:26px 28px 14px;justify-content:flex-start;gap:12px}
+.lg{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#0a6fd8,#14a8e8);color:#fff;font-size:20px}
+.bn{display:flex;flex-direction:column;font-size:25px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.bn small{font-size:12px;letter-spacing:.32em;color:var(--pr);font-weight:700;margin-top:5px}
+.sec{padding:18px 28px 6px}
+.it{font-size:15px;font-weight:600;padding:12px 18px;border-radius:14px;margin:2px 14px;width:calc(100% - 28px);color:var(--tx)}
+.it.on{background:linear-gradient(135deg,#0a8fd0,#0288c8);color:#fff;box-shadow:0 12px 22px -10px rgba(2,136,200,.7)}
+.top{background:transparent;border:0;padding:28px 28px 18px;gap:10px}
+.top h2{font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.sub{color:var(--mu);font-size:14px;margin-top:6px}
+.btn{border-radius:999px;font-weight:600;background:linear-gradient(135deg,#0a8fd0,#0288c8);padding:9px 16px}
+.btn.g{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}
+.tabs{background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:3px}
+.tabs button{border-radius:999px;font-weight:600;padding:7px 18px}
+.tabs button.on{background:linear-gradient(135deg,#0a8fd0,#0288c8);color:#fff;box-shadow:none}
+#ms.chat{margin:0 28px;background:var(--sf);border:1px solid var(--bd);border-radius:28px;padding:24px}
+#ms.tasks{padding:4px 28px 28px}
+#cm{padding:16px 28px 20px}#sg{left:28px;bottom:72px}
+.bb{background:var(--bg);border:0;box-shadow:none;border-radius:6px 18px 18px 18px}
+.m.me .bb{background:linear-gradient(135deg,#0a8fd0,#0288c8);border-radius:18px 6px 18px 18px}
+.m.c .bb{background:var(--pl);border-left:3px solid var(--pr)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.sc{border-radius:26px;padding:22px 26px;position:relative;overflow:hidden;color:#fff;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.sc:after{content:"";position:absolute;right:-30px;top:-44px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.09)}
+.sc label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.sc b{font-size:46px;font-weight:800;line-height:1}
+.s1{background:linear-gradient(135deg,#031445,#0a3a8c)}.s2{background:linear-gradient(135deg,#0072b1,#00a8dc)}
+.s3{background:var(--sf);color:var(--tx);border:1px solid var(--bd)}.s3:after{display:none}.s3 label{color:var(--mu)}.s3 small{color:var(--mu);font-size:13px}
+.col{background:var(--sf);border:1px solid var(--bd);border-radius:26px;padding:18px}
+.col h4{font-size:17px;color:var(--tx)}.col h4 span{background:var(--pl);color:var(--pr)}
+.kc{background:var(--bg);border:0;box-shadow:none;border-radius:18px}
+#md{border-radius:26px}#md input:not([type=checkbox]),#md select{border-radius:12px}
+@media(max-width:720px){#app{grid-template-columns:1fr}.stats,.kb{grid-template-columns:1fr}.top{padding:18px 14px 12px}.top h2{font-size:24px}#ms.chat{margin:0 12px;padding:14px}#ms.tasks{padding:4px 14px 20px}#cm{padding:12px 14px}#sg{left:14px}}
+</style></head><body>
+<style>
+#lgn{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.lc{background:var(--sf);border:1px solid var(--bd);border-radius:28px;padding:36px 32px;width:100%;max-width:410px;text-align:center;box-shadow:0 24px 60px -24px rgba(10,31,77,.35)}
+.lc .brand{justify-content:center;padding:0 0 16px}
+.lc h1{font-size:26px;margin:6px 0;font-weight:800}.lc p{color:var(--mu);margin:0 0 22px}
+.gb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-weight:700;cursor:pointer}
+.gb:disabled{opacity:.6;cursor:default}.gb:not(:disabled):hover{border-color:var(--pr)}
+#md.w{max-width:560px}#md textarea{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:10px;resize:vertical}
+.mom{white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px;max-height:50vh;overflow:auto;font-size:13px}.bb{white-space:pre-wrap}
+.err{color:#dc2626;margin-top:14px;font-size:13px}.nt{margin-top:16px;color:var(--mu);font-size:13px}
+</style>
+<div id="lgn"><div class="lc"><div class="brand"><span class="lg">T</span><span class="bn">Team<small>SYNC HUB</small></span></div>
+<h1>Welcome back</h1><p>Sign in with your company Google account<br>(@sunstone.in or @altaschool.tech)</p>
+<button class="gb" id="gbtn" disabled><span style="color:#4285f4;font-size:18px;font-weight:800">G</span><span id="gt">Checking your Google account…</span></button>
+<div class="err" id="er"></div>
+<div class="nt">Calendar access is used only to block time for you.</div></div></div>
+
+<div id="app" style="display:none"><aside id="sb"></aside><main id="mn">
+<div class="top"><button class="btn g" id="mb" onclick="sb.classList.toggle('o')">☰</button>
+<div style="flex:1;min-width:150px"><h2 id="ti"></h2><div id="st" class="sub"></div></div>
+<span class="tabs"><button id="t1" onclick="tab('chat')">Chat</button><button id="t2" onclick="tab('tasks')">Tasks</button></span>
+<button class="btn g" onclick="openTask()">＋ Task</button><button class="btn g" onclick="openBlock()">🗓 Block time</button><button class="btn g" onclick="openRec()">🎙 Record</button><button class="btn g" onclick="openCal()">📅 Calendar</button>
+<button class="btn g" id="th" title="Switch theme" onclick="toggleTheme()">◐</button></div>
+<div id="ms"></div>
+<div id="cm"><div id="sg"></div><input id="in" placeholder="Message… use @ to mention" autocomplete="off"><button class="btn" onclick="send()">Send</button></div>
+</main></div>
+<div id="ov"><div id="md"></div></div>
+
+<script>
+var $=function(i){return document.getElementById(i)},S={},cur="general",view="chat",M={},L={};
+var CLIENT_ID="PASTE_YOUR_CLIENT_ID.apps.googleusercontent.com",API_URL="PASTE_YOUR_APPS_SCRIPT_EXEC_URL";
+var SCOPES="openid email profile https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.freebusy";
+var TOKEN="",TEXP=0,TC=null,TCRES=null,TCREJ=null;
+function getToken(p){return new Promise(function(res,rej){TCRES=res;TCREJ=rej;TC.requestAccessToken({prompt:p||""})})}
+function ensure(){return TEXP>Date.now()+60000?Promise.resolve():getToken("")}
+function call(fn,args){return ensure().then(function(){return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args||[],token:TOKEN})})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);return j.data})}
+function api(fn,args,ok){call(fn,args).then(ok||function(){}).catch(function(e){alert(e.message||e)})}
+function gapi(path,body){return ensure().then(function(){var o={headers:{Authorization:"Bearer "+TOKEN}};if(body){o.method="POST";o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}return fetch("https://www.googleapis.com/calendar/v3"+path,o)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error&&j.error.message||"Calendar error");return j})})}
+function calFetch(who,s,e){var q="?timeMin="+encodeURIComponent(s.toISOString())+"&timeMax="+encodeURIComponent(e.toISOString());
+return gapi("/calendars/"+encodeURIComponent(who)+"/events"+q+"&singleEvents=true&orderBy=startTime&maxResults=50").then(function(r){return{detail:true,items:(r.items||[]).filter(function(x){return x.status!="cancelled"}).map(function(x){var ad=!!x.start.date;return{t:x.summary||"Busy",ad:ad,s:new Date(ad?x.start.date+"T00:00:00":x.start.dateTime).getTime(),e:new Date(ad?x.end.date+"T00:00:00":x.end.dateTime).getTime()}})}},function(){return gapi("/freeBusy",{timeMin:s.toISOString(),timeMax:e.toISOString(),items:[{id:who}]}).then(function(f){var c=f.calendars&&f.calendars[who];if(!c||(c.errors&&c.errors.length))throw new Error("No access to "+who+" calendar. Ask them to share it (at least free/busy).");return{detail:false,items:c.busy.map(function(b){return{t:"Busy",ad:false,s:new Date(b.start).getTime(),e:new Date(b.end).getTime()}})}})})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(s){return esc(s).replace(/@(\w+)/g,'<span class="mt">@$1</span>')}
+function av(n,s){n=n||"?";return'<span class="av" style="background:hsl('+(n.charCodeAt(0)*47%360)+',62%,46%);width:'+s+'px;height:'+s+'px">'+esc(n[0])+'</span>'}
+function nm(e){var u=(S.users||[]).filter(function(x){return x.email==e})[0];return u?u.name:String(e).split("@")[0]}
+function fn(e){return nm(e).split(" ")[0]}
+function dmId(e){return"dm:"+[S.email,e].sort().join("|")}
+function grp(){return S.groups.filter(function(g){return g.id==cur})[0]}
+function title(){var g=grp();if(g)return"# "+g.name;var o=cur.slice(3).split("|").filter(function(x){return x!=S.email})[0]||S.email;return"@ "+nm(o)}
+
+/* ---- login ---- */
+function boot(){var iv=setInterval(function(){if(window.google&&google.accounts&&google.accounts.oauth2){clearInterval(iv);
+TC=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPES,callback:function(r){if(r.error){TCREJ&&TCREJ(new Error(r.error_description||r.error))}else{TOKEN=r.access_token;TEXP=Date.now()+r.expires_in*1000;TCRES&&TCRES()}},error_callback:function(){TCREJ&&TCREJ(new Error("Sign-in cancelled or popup blocked"))}});
+$("gt").textContent="Continue with Google";$("gbtn").disabled=false;$("gbtn").onclick=login}},200)}
+function login(){$("er").textContent="";$("gt").textContent="Signing in…";getToken("select_account").then(function(){return call("getMe")}).then(function(r){S=r;enter()}).catch(function(e){$("gt").textContent="Continue with Google";$("er").textContent=e.message||"Sign-in failed"})}
+function enter(){$("lgn").style.display="none";$("app").style.display="";render();poll();setInterval(function(){if(!document.hidden)poll()},4000)}
+
+/* ---- render ---- */
+function side(){var h='<div class="brand"><span class="lg">T</span><span class="bn">Team<small>SYNC HUB</small></span></div><div class="sec"><span>Groups</span><span style="cursor:pointer" onclick="openGroup()">+ New</span></div>';
+S.groups.forEach(function(g){h+='<button class="it '+(cur==g.id?"on":"")+'" onclick="go(\''+g.id+'\')"># '+esc(g.name)+'</button>'});
+h+='<div class="sec"><span>Direct messages</span></div>';
+S.users.filter(function(u){return u.email!=S.email}).forEach(function(u){var k=dmId(u.email);h+='<button class="it '+(cur==k?"on":"")+'" onclick="go(\''+k+'\')">'+av(u.name,24)+'<span>'+esc(u.name)+'</span></button>'});
+h+='<div class="me">Signed in as<br><b>'+esc(S.email)+'</b><br>Calendar: your own</div>';$("sb").innerHTML=h}
+function go(k){cur=k;view="chat";$("sb").classList.remove("o");render();poll()}
+function tab(v){view=v;render();if(v=="tasks")api("getTasks",[],function(t){S.tasks=t;render()})}
+function render(){side();$("ti").textContent=title();var g=grp();
+$("st").textContent=(g?(g.members=="*"?S.users.length:g.members.split(",").length)+" members":"Direct message")+" · "+S.email;
+$("t1").className=view=="chat"?"on":"";$("t2").className=view=="tasks"?"on":"";$("cm").style.display=view=="chat"?"flex":"none";$("ms").className=view;var h="";
+if(view=="chat"){(M[cur]||[]).forEach(function(m){h+='<div class="m'+(m.email==S.email?" me":"")+(m.kind=="card"?" c":"")+'">'+av(nm(m.email),34)+'<div><div class="mh"><b>'+esc(nm(m.email))+'</b><small>'+new Date(m.ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</small></div><div class="bb">'+fmt(m.text)+'</div></div></div>'});
+h=h?'<div class="day">Today</div>'+h:'<div class="em">No messages yet. Say hi! 👋</div>'}
+else{var T=S.tasks,ST=["To do","Doing","Done"],dn=T.filter(function(k){return k.status=="Done"}).length;
+h='<div class="stats"><div class="sc s1"><label>Total tasks</label><b>'+T.length+'</b></div><div class="sc s2"><label>In progress</label><b>'+T.filter(function(k){return k.status=="Doing"}).length+'</b></div><div class="sc s3"><label>Completed</label><b>'+dn+'</b><small>'+(T.length?Math.round(dn/T.length*100):0)+'% of tasks</small></div></div><div class="kb">';
+ST.forEach(function(s){var l=T.filter(function(k){return k.status==s});h+='<div class="col"><h4>'+s+'<span>'+l.length+'</span></h4>'+l.map(function(k){return'<div class="kc"><b>'+esc(k.title)+'</b><div class="kf">'+av(nm(k.assignee),22)+'<span>'+esc(fn(k.assignee))+'</span><em>'+esc(k.due||"")+'</em></div><select onchange="setSt(\''+k.id+'\',this.value)">'+ST.map(function(o){return'<option'+(o==s?" selected":"")+'>'+o+'</option>'}).join("")+'</select></div>'}).join("")+(l.length?"":'<div class="em">Nothing here</div>')+'</div>'});h+='</div>'}
+$("ms").innerHTML=h;if(view=="chat")$("ms").scrollTop=1e9}
+function setSt(id,v){api("setTaskStatus",[id,v],function(t){S.tasks=t;render()})}
+
+/* ---- chat ---- */
+function poll(){var g=cur;call("getMessages",[g,L[g]||0]).then(function(r){var old=M[g]||[];r=r.filter(function(m){return!old.some(function(x){return x.id==m.id})});if(!r.length)return;M[g]=old.concat(r);L[g]=r[r.length-1].ts;if(g==cur&&view=="chat")render()}).catch(function(){})}
+function send(){var v=$("in").value.trim();if(!v)return;$("in").value="";$("sg").style.display="none";api("sendMessage",[cur,v,""],function(){poll()})}
+$("in").addEventListener("keydown",function(e){if(e.key=="Enter")send()});
+$("in").addEventListener("input",function(){var m=$("in").value.match(/@(\w*)$/),s=$("sg");if(!m||!S.users){s.style.display="none";return}
+var l=S.users.filter(function(u){return fn(u.email).toLowerCase().indexOf(m[1].toLowerCase())==0});
+s.innerHTML=l.map(function(u){return'<div onclick="pick(\''+fn(u.email)+'\')">'+esc(u.name)+' <small style="color:var(--mu)">'+u.email.split("@")[1]+'</small></div>'}).join("");s.style.display=l.length?"block":"none"});
+function pick(n){$("in").value=$("in").value.replace(/@\w*$/,"@"+n+" ");$("sg").style.display="none";$("in").focus()}
+
+/* ---- modals ---- */
+function modal(h,w){$("md").className=w?"w":"";$("md").innerHTML=h;$("ov").style.display="flex"}function closeM(){if(ON)stopMic();$("ov").style.display="none"}
+$("ov").addEventListener("click",function(e){if(e.target==$("ov")&&!ON)closeM()});
+function opts(all){return S.users.filter(function(u){return all||u.email!=S.email}).map(function(u){return'<option value="'+esc(u.email)+'">'+esc(u.name)+'</option>'}).join("")}
+var BT='<div class="row"><button class="btn g" onclick="closeM()">Cancel</button><button class="btn" onclick="';
+function openGroup(){modal('<h3>New group</h3><label>Group name</label><input id="gn" placeholder="e.g. fees-discussion"><label>Add members</label>'+S.users.filter(function(u){return u.email!=S.email}).map(function(u){return'<div class="ck"><input type="checkbox" value="'+esc(u.email)+'"> '+esc(u.name)+'</div>'}).join("")+BT+'mkGroup()">Create</button></div>')}
+function mkGroup(){var n=$("gn").value.trim();if(!n)return;var m=[];document.querySelectorAll("#md input[type=checkbox]:checked").forEach(function(c){m.push(c.value)});closeM();
+api("createGroup",[n,m],function(id){api("getMe",[],function(r){S=r;go(id)})})}
+function openTask(){modal('<h3>Assign task</h3><label>Task</label><input id="tt"><label>Assign to</label><select id="ta">'+opts(1)+'</select><label>Due date</label><input id="td" type="date">'+BT+'mkTask()">Assign</button></div>')}
+function mkTask(){var t=$("tt").value.trim();if(!t)return;var a=$("ta").value,d=$("td").value;closeM();api("createTask",[t,a,d,cur],function(r){S.tasks=r;view="chat";render();poll()})}
+function openBlock(){var d=new Date();d=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+modal('<h3>Block time</h3><label>With</label><select id="bw">'+opts()+'</select><label>Title</label><input id="bt" value="Discussion"><label>Date</label><input id="bd" type="date" value="'+d+'"><label>Start</label><input id="bs" type="time" value="15:00"><label>End</label><input id="be" type="time" value="15:30">'+BT+'mkBlock()">Add to my calendar</button></div>')}
+function mkBlock(){var d=$("bd").value,s=new Date(d+"T"+$("bs").value),e=new Date(d+"T"+$("be").value);if(!d||!(s<e)){alert("Check date and time");return}
+var w=$("bw").value,t=$("bt").value||"Discussion";closeM();gapi("/freeBusy",{timeMin:s.toISOString(),timeMax:e.toISOString(),items:[{id:"primary"}]}).then(function(f){var b=((f.calendars||{}).primary||{}).busy||[];return gapi("/calendars/primary/events?sendUpdates=all",{summary:t,start:{dateTime:s.toISOString()},end:{dateTime:e.toISOString()},attendees:[{email:w}]}).then(function(){if(b.length)alert("Heads up: you already had "+b.length+" event(s) in that slot.");return call("sendMessage",[cur,"Time blocked with "+nm(w)+": "+t+" · "+s.toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" (invite sent)","card"])})}).then(function(){view="chat";render();poll()}).catch(function(er){alert(er.message||er)})}
+
+/* ---- meeting recorder ---- */
+var REC=null,ON=false,BASE="",LASTMOM="";
+function openRec(){modal('<h3>Meeting recorder</h3><label>Meeting title</label><input id="mtt" value="Team meeting"><label>Language</label><select id="mlg"><option value="en-IN">English / Hinglish</option><option value="hi-IN">Hindi</option></select><div class="row" style="justify-content:flex-start;align-items:center"><button class="btn" id="mic" onclick="micToggle()">● Start mic</button><span id="mst" class="sub" style="margin:0"></span></div><label>Live transcript (editable, or paste a transcript here)</label><textarea id="mtx" rows="9"></textarea><div class="row"><button class="btn g" onclick="closeM()">Cancel</button><button class="btn" id="gen" onclick="genMoM()">Generate MoM</button></div>',1)}
+function micToggle(){if(ON){stopMic();return}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("mst").textContent="Live mic not supported here. Use Chrome/Edge, or paste a transcript.";return}
+ON=true;BASE=$("mtx").value;$("mic").textContent="■ Stop";$("mst").textContent="Listening… keep this window open";startRec(SR)}
+function startRec(SR){REC=new SR();REC.continuous=true;REC.interimResults=true;REC.lang=$("mlg").value;
+REC.onresult=function(ev){var t="";for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript+" ";$("mtx").value=(BASE+" "+t).trim()};
+REC.onerror=function(ev){if(ev.error=="not-allowed"||ev.error=="service-not-allowed"){ON=false;$("mic").textContent="● Start mic";$("mst").textContent="Mic is blocked here. Paste a transcript instead (e.g. Meet's transcript)."}};
+REC.onend=function(){if(ON){BASE=$("mtx").value;startRec(SR)}};
+try{REC.start()}catch(e){}}
+function stopMic(){ON=false;try{REC.stop()}catch(e){}if($("mic")){$("mic").textContent="● Start mic";$("mst").textContent="Stopped"}}
+function genMoM(){var t=$("mtx").value.trim();if(t.length<30){alert("Transcript is too short");return}
+stopMic();$("gen").disabled=true;$("mst").textContent="Generating MoM…";
+call("makeMoM",[t,$("mtt").value]).then(function(r){LASTMOM=r.text;modal('<h3>MoM ready ✅</h3><div class="mom">'+esc(r.text)+'</div><div class="nt">Emailed to '+esc(S.email)+' and saved in the Meetings sheet.</div><div class="row"><button class="btn g" onclick="shareMoM()">Post in chat</button><button class="btn" onclick="closeM()">Done</button></div>',1)})
+.catch(function(e){$("gen").disabled=false;$("mst").textContent="Failed";alert(e.message||e)})}
+function shareMoM(){api("sendMessage",[cur,LASTMOM,"card"],function(){closeM();view="chat";render();poll()})}
+
+/* ---- teammate calendar ---- */
+function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function openCal(){modal('<h3>Teammate calendar</h3><label>Person</label><select id="cw">'+opts()+'<option value="'+esc(S.email)+'">Me</option></select><label>Date</label><div class="row" style="margin:0;justify-content:flex-start"><button class="btn g" onclick="calDay(-1)">‹</button><input id="cd" type="date" value="'+ymd(new Date())+'" onchange="loadCal()" style="flex:1"><button class="btn g" onclick="calDay(1)">›</button></div><div id="cr" style="margin-top:14px"></div><div class="row"><button class="btn g" onclick="closeM()">Close</button></div>',1);$("cw").onchange=loadCal;loadCal()}
+function calDay(n){var d=new Date($("cd").value+"T00:00");d.setDate(d.getDate()+n);$("cd").value=ymd(d);loadCal()}
+function loadCal(){var d=$("cd").value;if(!d)return;var s=new Date(d+"T00:00"),e=new Date(s);e.setDate(e.getDate()+1);var who=$("cw").value;$("cr").innerHTML='<div class="em">Loading…</div>';
+var tf=function(x){return new Date(x).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})};
+calFetch(who,s,e).then(function(r){if(!$("cw")||$("cw").value!=who||$("cd").value!=d)return;
+var h=r.detail?"":'<div class="nt" style="margin:0 0 8px">This person shares only free/busy.</div>';
+h+=r.items.map(function(x){return'<div class="kc" style="margin-bottom:6px"><b>'+esc(x.t)+'</b><div class="kf" style="margin:4px 0 0">'+(x.ad?"All day":tf(x.s)+" – "+tf(x.e))+'</div></div>'}).join("")||'<div class="em">Free all day 🎉</div>';$("cr").innerHTML=h})
+.catch(function(er){if($("cr"))$("cr").innerHTML='<div class="err">'+esc(er.message||er)+'</div>'})}
+
+/* ---- theme ---- */
+function applyTheme(t){if(t)document.documentElement.setAttribute("data-theme",t)}
+function toggleTheme(){var d=document.documentElement.getAttribute("data-theme");var cd=d?d=="dark":matchMedia("(prefers-color-scheme: dark)").matches;var n=cd?"light":"dark";applyTheme(n);try{localStorage.setItem("ts-theme",n)}catch(e){}}
+try{applyTheme(localStorage.getItem("ts-theme"))}catch(e){}
+boot();
+</script>
+</body></html>
